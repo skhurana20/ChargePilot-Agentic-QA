@@ -1,0 +1,30 @@
+{
+  "agent": "ChargePilot Defect Analysis Agent",
+  "agentType": "Rule-Based Analysis",
+  "analysedAt": "2026-12-11T18:45:17.637Z",
+  "input": "results/execution-report.json",
+  "executionOverview": {
+    "totalTests": 33,
+    "passed": 33,
+    "failed": 0,
+    "passRate": 100,
+    "apiFailures": 0,
+    "uiFailures": 0
+  },
+  "analysis": {
+    "status": "NO_FAILURES_DETECTED",
+    "releaseTestAssessment": "ALL_EXECUTED_TESTS_PASSED",
+    "totalFindings": 0,
+    "confirmedDefects": 0,
+    "findings": []
+  },
+  "recommendations": [
+    "Continue with performance, security and additional risk-based testing before making a final release decision."
+  ],
+  "limitations": [
+    "This agent uses predefined rules and is not connected to an LLM.",
+    "Execution summary counts do not identify individual failed test names.",
+    "Failure classifications are investigation guidance, not confirmed root causes.",
+    "A passing test run does not prove that the application is defect-free."
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "application": "ChargePilot",
+  "testType": "Local Security Baseline",
+  "executedAt": "2026-12-11T18:43:40.229Z",
+  "baseUrl": "http://localhost:3000",
+  "totalChecks": 10,
+  "passed": 7,
+  "failed": 1,
+  "review": 2,
+  "overallStatus": "SECURITY_GAPS_IDENTIFIED",
+  "results": [
+    {
+      "test": "SEC-001 Backend availability",
+      "status": "PASS",
+      "severity": "INFO",
+      "details": "Health endpoint returned HTTP 200."
+    },
+    {
+      "test": "SEC-002 Unauthenticated station access",
+      "status": "REVIEW",
+      "severity": "MEDIUM",
+      "details": "Station information is publicly accessible. Confirm whether this is intended; public station information may not require authentication."
+    },
+    {
+      "test": "SEC-003 CORS configuration",
+      "status": "PASS",
+      "severity": "INFO",
+      "details": "No wildcard CORS permission returned. Header: Not present."
+    },
+    {
+      "test": "SEC-004 Security headers",
+      "status": "PASS",
+      "severity": "INFO",
+      "details": "All three checked security headers are present."
+    },
+    {
+      "test": "SEC-005 Invalid resource handling",
+      "status": "PASS",
+      "severity": "INFO",
+      "details": "Invalid station ID returns HTTP 404 without an obvious internal error."
+    },
+    {
+      "test": "SEC-006 Invalid input type handling",
+      "status": "PASS",
+      "severity": "INFO",
+      "details": "Unexpected object values were rejected without an obvious server error."
+    },
+    {
+      "test": "SEC-007 Unsupported HTTP method",
+      "status": "PASS",
+      "severity": "INFO",
+      "details": "Unsupported PUT request returned HTTP 404."
+    },
+    {
+      "test": "SEC-008 Authentication and authorization",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "details": "Code review confirms that authentication and authorization middleware are not implemented."
+    },
+    {
+      "test": "SEC-009 Test reset endpoint protection",
+      "status": "PASS",
+      "severity": "INFO",
+      "details": "Reset endpoint is unavailable when ENABLE_TEST_UTILS is disabled."
+    },
+    {
+      "test": "SEC-010 Data persistence",
+      "status": "REVIEW",
+      "severity": "MEDIUM",
+      "details": "Reservations and sessions are stored in memory and are lost when the backend restarts."
+    }
+  ],
+  "limitations": [
+    "This is a basic local security baseline, not a penetration test.",
+    "Authentication and authorization are not implemented.",
+    "Public station information is not necessarily a security vulnerability.",
+    "The reset endpoint was verified while test utilities were disabled.",
+    "No production environment or external systems were tested."
+  ]
+}

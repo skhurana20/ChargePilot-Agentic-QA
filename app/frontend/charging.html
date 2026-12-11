@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChargePilot | EV Charging</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f3f6fb;
+  color: #1e293b;
+}
+header {
+  background: #101c35;
+  color: white;
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header h1 { margin: 0; font-size: 23px; }
+header p { margin: 5px 0 0; color: #a9bad3; font-size: 12px; }
+main { max-width: 1050px; margin: 35px auto; padding: 0 20px; }
+.intro { margin-bottom: 25px; }
+.intro h2 { margin-bottom: 7px; }
+.muted { color: #64748b; font-size: 14px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 18px;
+}
+.card {
+  background: white;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+.card h3 { margin-top: 0; }
+.station {
+  border: 1px solid #e5eaf1;
+  border-radius: 10px;
+  padding: 17px;
+}
+.station h3 { margin: 0 0 8px; }
+.station p { color: #64748b; font-size: 13px; }
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 14px;
+  background: white;
+}
+label { font-size: 13px; font-weight: 600; }
+button {
+  border: 0;
+  border-radius: 7px;
+  padding: 12px 17px;
+  background: #176b50;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+button:disabled { background: #94a3b8; cursor: not-allowed; }
+.secondary { background: #24446e; }
+#message {
+  display: none;
+  padding: 13px;
+  margin: 15px 0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+#message.success { display: block; background: #dcfce7; color: #166534; }
+#message.error { display: block; background: #fee2e2; color: #991b1b; }
+.detail { line-height: 1.9; font-size: 14px; }
+.status { font-weight: 700; color: #176b50; }
+footer { text-align: center; color: #94a3b8; padding: 25px; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>⚡ ChargePilot</h1>
+    <p>EV Charging Reservation Platform</p>
+  </div>
+  <span>Customer Portal</span>
+</header>
+
+<main>
+  <section class="intro">
+    <h2>Find your charging station</h2>
+    <p class="muted">Reserve a charging slot, start your session and view your bill.</p>
+  </section>
+
+  <div id="message" role="status" aria-live="polite" data-testid="message"></div>
+
+  <section class="card">
+    <h3>Available charging stations</h3>
+    <div id="stations" class="grid" data-testid="stations">
+      Loading stations...
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Make a reservation</h3>
+    <label for="userId">Customer ID</label>
+    <input id="userId" data-testid="user-id" value="CUSTOMER001">
+
+    <label for="stationId">Select charging station</label>
+    <select id="stationId" data-testid="station-select">
+      <option value="">Loading stations...</option>
+    </select>
+
+    <button id="reserveBtn" data-testid="reserve-button">Reserve charging slot</button>
+  </section>
+
+  <section class="card">
+    <h3>Charging session</h3>
+    <p class="muted">Start charging after your reservation is confirmed.</p>
+    <button id="startBtn" class="secondary" data-testid="start-button" disabled>
+      Start charging
+    </button>
+
+    <div style="margin-top:20px">
+      <label for="energy">Energy consumed (kWh)</label>
+      <input id="energy" type="number" min="0.1" step="0.1"
+        value="25" data-testid="energy-input">
+      <button id="stopBtn" data-testid="stop-button" disabled>
+        Stop charging and calculate bill
+      </button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Reservation and billing details</h3>
+    <div id="details" class="detail" data-testid="details">
+      No reservation created yet.
+    </div>
+  </section>
+</main>
+
+<footer>ChargePilot | EV Charging Demo Application</footer>
+
+<script>
+const API = '/api';
+
+let currentReservationId = null;
+let currentSessionId = null;
+
+const stationsElement = document.getElementById('stations');
+const stationSelect = document.getElementById('stationId');
+const messageElement = document.getElementById('message');
+const detailsElement = document.getElementById('details');
+
+function showMessage(message, type = 'success') {
+  messageElement.textContent = message;
+  messageElement.className = type;
+}
+
+async function loadStations() {
+  try {
+    const response = await fetch(`${API}/stations`);
+    const data = await response.json();
+
+    stationsElement.innerHTML = '';
+    stationSelect.innerHTML = '<option value="">Choose a station</option>';
+
+    data.stations.forEach(station => {
+      const available = station.availableSlots > 0;
+
+      const card = document.createElement('div');
+      card.className = 'station';
+      card.innerHTML = `
+        <h3>${station.name}</h3>
+        <p>${station.location} | ${station.connectorType}</p>
+        <p>Available slots: <strong>${station.availableSlots}</strong></p>
+        <p>Price: ₹${station.pricePerKwh} per kWh</p>
+        <span class="status">${available ? 'Available' : 'Fully occupied'}</span>
+      `;
+      stationsElement.appendChild(card);
+
+      const option = document.createElement('option');
+      option.value = station.id;
+      option.textContent = `${station.name} (${station.availableSlots} slots)`;
+      option.disabled = !available;
+      stationSelect.appendChild(option);
+    });
+  } catch (error) {
+    showMessage('Could not load stations. Check that the backend is running.', 'error');
+  }
+}
+
+document.getElementById('reserveBtn').addEventListener('click', async () => {
+  const userId = document.getElementById('userId').value.trim();
+  const stationId = stationSelect.value;
+
+  try {
+    const response = await fetch(`${API}/reservations`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userId, stationId })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      showMessage(data.error, 'error');
+      return;
+    }
+
+    currentReservationId = data.reservation.reservationId;
+
+    document.getElementById('startBtn').disabled = false;
+    document.getElementById('stopBtn').disabled = true;
+
+    detailsElement.innerHTML = `
+      <strong>Reservation confirmed</strong><br>
+      Reservation ID: ${currentReservationId}<br>
+      Customer: ${data.reservation.userId}<br>
+      Station: ${data.reservation.stationName}<br>
+      Status: <span class="status">${data.reservation.status}</span>
+    `;
+
+    showMessage('Your charging slot has been reserved successfully.');
+    await loadStations();
+  } catch (error) {
+    showMessage('Reservation failed. Check the backend connection.', 'error');
+  }
+});
+
+document.getElementById('startBtn').addEventListener('click', async () => {
+  try {
+    const response = await fetch(`${API}/sessions/start`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ reservationId: currentReservationId })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      showMessage(data.error, 'error');
+      return;
+    }
+
+    currentSessionId = data.session.sessionId;
+    document.getElementById('startBtn').disabled = true;
+    document.getElementById('stopBtn').disabled = false;
+
+    detailsElement.innerHTML += `
+      <br>Session ID: ${currentSessionId}
+      <br>Session status: <span class="status">${data.session.status}</span>
+    `;
+
+    showMessage('Charging session started successfully.');
+  } catch (error) {
+    showMessage('Could not start charging session.', 'error');
+  }
+});
+
+document.getElementById('stopBtn').addEventListener('click', async () => {
+  const energyConsumedKwh = Number(document.getElementById('energy').value);
+
+  try {
+    const response = await fetch(`${API}/sessions/stop`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        sessionId: currentSessionId,
+        energyConsumedKwh
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      showMessage(data.error, 'error');
+      return;
+    }
+
+    document.getElementById('stopBtn').disabled = true;
+
+    detailsElement.innerHTML += `
+      <br>Energy consumed: ${data.session.energyConsumedKwh} kWh
+      <br>Price per kWh: ₹${data.session.pricePerKwh}
+      <br><strong>Total bill: ₹${data.session.totalCost}</strong>
+      <br>Final status: <span class="status">${data.session.status}</span>
+    `;
+
+    showMessage('Charging completed. Your bill has been calculated.');
+    await loadStations();
+  } catch (error) {
+    showMessage('Could not stop charging session.', 'error');
+  }
+});
+
+loadStations();
+</script>
+</body>
+</html>

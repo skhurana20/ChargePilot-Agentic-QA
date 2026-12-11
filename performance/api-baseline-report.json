@@ -1,0 +1,329 @@
+{
+  "application": "ChargePilot",
+  "testType": "Controlled API Performance Baseline",
+  "executedAt": "2026-12-11T18:35:38.685Z",
+  "configuration": {
+    "readRequests": 20,
+    "readConcurrency": 5,
+    "completeChargingJourneys": 5
+  },
+  "summary": {
+    "totalMeasuredRequests": 41,
+    "successfulRequests": 41,
+    "failedRequests": 0
+  },
+  "readApiStatistics": {
+    "requests": 21,
+    "successful": 21,
+    "failed": 0,
+    "averageMs": 12.29,
+    "minimumMs": 3.03,
+    "maximumMs": 97.53,
+    "p95Ms": 17.24
+  },
+  "reservationAndSessionStatistics": {
+    "requests": 15,
+    "successful": 15,
+    "failed": 0,
+    "averageMs": 2.25,
+    "minimumMs": 1.6,
+    "maximumMs": 5.38,
+    "p95Ms": 5.38
+  },
+  "failures": [],
+  "measurements": [
+    {
+      "endpoint": "/api/health",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 97.53,
+      "success": true
+    },
+    {
+      "endpoint": "/api/health",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 14.37,
+      "success": true
+    },
+    {
+      "endpoint": "/api/health",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 12.32,
+      "success": true
+    },
+    {
+      "endpoint": "/api/stations",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 14.98,
+      "success": true
+    },
+    {
+      "endpoint": "/api/stations",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 17.24,
+      "success": true
+    },
+    {
+      "endpoint": "/api/health",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 15.66,
+      "success": true
+    },
+    {
+      "endpoint": "/api/stations",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 5.36,
+      "success": true
+    },
+    {
+      "endpoint": "/api/health",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 6.86,
+      "success": true
+    },
+    {
+      "endpoint": "/api/stations",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 7.15,
+      "success": true
+    },
+    {
+      "endpoint": "/api/health",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 8.49,
+      "success": true
+    },
+    {
+      "endpoint": "/api/stations",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 9.45,
+      "success": true
+    },
+    {
+      "endpoint": "/api/health",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 3.03,
+      "success": true
+    },
+    {
+      "endpoint": "/api/stations",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 3.55,
+      "success": true
+    },
+    {
+      "endpoint": "/api/health",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 4.14,
+      "success": true
+    },
+    {
+      "endpoint": "/api/stations",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 4.6,
+      "success": true
+    },
+    {
+      "endpoint": "/api/health",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 4.95,
+      "success": true
+    },
+    {
+      "endpoint": "/api/stations",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 5.2,
+      "success": true
+    },
+    {
+      "endpoint": "/api/health",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 5.33,
+      "success": true
+    },
+    {
+      "endpoint": "/api/stations",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 5.64,
+      "success": true
+    },
+    {
+      "endpoint": "/api/health",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 5.93,
+      "success": true
+    },
+    {
+      "endpoint": "/api/stations",
+      "method": "GET",
+      "statusCode": 200,
+      "durationMs": 6.27,
+      "success": true
+    },
+    {
+      "endpoint": "/api/test/reset",
+      "method": "POST",
+      "statusCode": 200,
+      "durationMs": 1.94,
+      "success": true
+    },
+    {
+      "endpoint": "/api/reservations",
+      "method": "POST",
+      "statusCode": 201,
+      "durationMs": 3.73,
+      "success": true
+    },
+    {
+      "endpoint": "/api/sessions/start",
+      "method": "POST",
+      "statusCode": 201,
+      "durationMs": 1.68,
+      "success": true
+    },
+    {
+      "endpoint": "/api/sessions/stop",
+      "method": "POST",
+      "statusCode": 200,
+      "durationMs": 1.85,
+      "success": true
+    },
+    {
+      "endpoint": "/api/test/reset",
+      "method": "POST",
+      "statusCode": 200,
+      "durationMs": 1.94,
+      "success": true
+    },
+    {
+      "endpoint": "/api/reservations",
+      "method": "POST",
+      "statusCode": 201,
+      "durationMs": 2.03,
+      "success": true
+    },
+    {
+      "endpoint": "/api/sessions/start",
+      "method": "POST",
+      "statusCode": 201,
+      "durationMs": 1.77,
+      "success": true
+    },
+    {
+      "endpoint": "/api/sessions/stop",
+      "method": "POST",
+      "statusCode": 200,
+      "durationMs": 1.84,
+      "success": true
+    },
+    {
+      "endpoint": "/api/test/reset",
+      "method": "POST",
+      "statusCode": 200,
+      "durationMs": 1.61,
+      "success": true
+    },
+    {
+      "endpoint": "/api/reservations",
+      "method": "POST",
+      "statusCode": 201,
+      "durationMs": 1.71,
+      "success": true
+    },
+    {
+      "endpoint": "/api/sessions/start",
+      "method": "POST",
+      "statusCode": 201,
+      "durationMs": 1.71,
+      "success": true
+    },
+    {
+      "endpoint": "/api/sessions/stop",
+      "method": "POST",
+      "statusCode": 200,
+      "durationMs": 1.8,
+      "success": true
+    },
+    {
+      "endpoint": "/api/test/reset",
+      "method": "POST",
+      "statusCode": 200,
+      "durationMs": 2.88,
+      "success": true
+    },
+    {
+      "endpoint": "/api/reservations",
+      "method": "POST",
+      "statusCode": 201,
+      "durationMs": 5.38,
+      "success": true
+    },
+    {
+      "endpoint": "/api/sessions/start",
+      "method": "POST",
+      "statusCode": 201,
+      "durationMs": 2.73,
+      "success": true
+    },
+    {
+      "endpoint": "/api/sessions/stop",
+      "method": "POST",
+      "statusCode": 200,
+      "durationMs": 1.6,
+      "success": true
+    },
+    {
+      "endpoint": "/api/test/reset",
+      "method": "POST",
+      "statusCode": 200,
+      "durationMs": 2.12,
+      "success": true
+    },
+    {
+      "endpoint": "/api/reservations",
+      "method": "POST",
+      "statusCode": 201,
+      "durationMs": 1.96,
+      "success": true
+    },
+    {
+      "endpoint": "/api/sessions/start",
+      "method": "POST",
+      "statusCode": 201,
+      "durationMs": 1.8,
+      "success": true
+    },
+    {
+      "endpoint": "/api/sessions/stop",
+      "method": "POST",
+      "statusCode": 200,
+      "durationMs": 2.11,
+      "success": true
+    }
+  ],
+  "limitations": [
+    "Small controlled baseline, not a production load test.",
+    "Test uses an in-memory application and test-only reset endpoint.",
+    "Results depend on the local machine and environment.",
+    "No production capacity or SLA conclusion can be drawn."
+  ]
+}

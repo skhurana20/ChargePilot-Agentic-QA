@@ -1,0 +1,174 @@
+{
+  "agent": "Test Design Agent",
+  "status": "COMPLETED",
+  "generatedAt": "2026-12-11T18:45:00.427Z",
+  "sourceReport": "requirement-analysis-report.json",
+  "summary": {
+    "totalTestCases": 8,
+    "highPriority": 8,
+    "mediumPriority": 0,
+    "positive": 4,
+    "negative": 3,
+    "boundary": 1
+  },
+  "testCases": [
+    {
+      "testCaseId": "CP-TC-001",
+      "title": "Verify successful reservation with valid customer and available station.",
+      "testType": "Positive",
+      "priority": "High",
+      "testLayer": "API and UI",
+      "preconditions": [
+        "ChargePilot backend is running.",
+        "Customer portal is accessible.",
+        "Required test data is available."
+      ],
+      "testSteps": [
+        "Open the ChargePilot customer portal.",
+        "Enter a valid customer ID.",
+        "Select a charging station with available slots.",
+        "Click Reserve charging slot.",
+        "Verify the reservation response."
+      ],
+      "expectedResult": "Reservation is created with CONFIRMED status and a reservation ID.",
+      "sourceAgent": "Requirement Analysis Agent"
+    },
+    {
+      "testCaseId": "CP-TC-002",
+      "title": "Verify reservation rejection when required customer information is missing.",
+      "testType": "Negative",
+      "priority": "High",
+      "testLayer": "API and UI",
+      "preconditions": [
+        "ChargePilot backend is running.",
+        "Customer portal is accessible.",
+        "Required test data is available."
+      ],
+      "testSteps": [
+        "Open the reservation form.",
+        "Leave the customer ID empty.",
+        "Select an available charging station.",
+        "Submit the reservation."
+      ],
+      "expectedResult": "Reservation is rejected with HTTP 400 and the message: userId and stationId are required.",
+      "sourceAgent": "Requirement Analysis Agent"
+    },
+    {
+      "testCaseId": "CP-TC-003",
+      "title": "Verify reservation rejection when no charging slots are available.",
+      "testType": "Negative",
+      "priority": "High",
+      "testLayer": "API and UI",
+      "preconditions": [
+        "ChargePilot backend is running.",
+        "Customer portal is accessible.",
+        "Required test data is available."
+      ],
+      "testSteps": [
+        "Select a charging station with zero available slots.",
+        "Submit a reservation request.",
+        "Inspect the application response."
+      ],
+      "expectedResult": "Reservation is rejected with HTTP 409 and no reservation is created.",
+      "sourceAgent": "Requirement Analysis Agent"
+    },
+    {
+      "testCaseId": "CP-TC-004",
+      "title": "Verify charging session starts for a confirmed reservation.",
+      "testType": "Positive",
+      "priority": "High",
+      "testLayer": "API and UI",
+      "preconditions": [
+        "ChargePilot backend is running.",
+        "Customer portal is accessible.",
+        "Required test data is available."
+      ],
+      "testSteps": [
+        "Create a valid charging reservation.",
+        "Use the reservation ID to start a session.",
+        "Inspect the session response."
+      ],
+      "expectedResult": "Charging session is created with ACTIVE status.",
+      "sourceAgent": "Requirement Analysis Agent"
+    },
+    {
+      "testCaseId": "CP-TC-005",
+      "title": "Verify duplicate session start is rejected.",
+      "testType": "Negative",
+      "priority": "High",
+      "testLayer": "API and UI",
+      "preconditions": [
+        "ChargePilot backend is running.",
+        "Customer portal is accessible.",
+        "Required test data is available."
+      ],
+      "testSteps": [
+        "Create a valid reservation.",
+        "Start a charging session.",
+        "Attempt to start another session using the same reservation."
+      ],
+      "expectedResult": "Second session start is rejected with HTTP 409.",
+      "sourceAgent": "Requirement Analysis Agent"
+    },
+    {
+      "testCaseId": "CP-TC-006",
+      "title": "Verify an active charging session can be stopped successfully.",
+      "testType": "Positive",
+      "priority": "High",
+      "testLayer": "API and UI",
+      "preconditions": [
+        "ChargePilot backend is running.",
+        "Customer portal is accessible.",
+        "Required test data is available."
+      ],
+      "testSteps": [
+        "Create a valid reservation.",
+        "Start a charging session.",
+        "Submit a valid positive energy consumption value.",
+        "Stop the charging session."
+      ],
+      "expectedResult": "Session status changes to COMPLETED and the final bill is calculated.",
+      "sourceAgent": "Requirement Analysis Agent"
+    },
+    {
+      "testCaseId": "CP-TC-007",
+      "title": "Verify zero and negative energy consumption are rejected.",
+      "testType": "Boundary",
+      "priority": "High",
+      "testLayer": "API and UI",
+      "preconditions": [
+        "ChargePilot backend is running.",
+        "Customer portal is accessible.",
+        "Required test data is available."
+      ],
+      "testSteps": [
+        "Create a valid reservation.",
+        "Start a charging session.",
+        "Submit zero energy consumption.",
+        "Repeat with negative energy consumption."
+      ],
+      "expectedResult": "Both invalid energy values are rejected with HTTP 400.",
+      "sourceAgent": "Requirement Analysis Agent"
+    },
+    {
+      "testCaseId": "CP-TC-008",
+      "title": "Verify final bill using energy consumed multiplied by price per kWh.",
+      "testType": "Positive",
+      "priority": "High",
+      "testLayer": "API and UI",
+      "preconditions": [
+        "ChargePilot backend is running.",
+        "Customer portal is accessible.",
+        "Required test data is available."
+      ],
+      "testSteps": [
+        "Create a reservation at a station with a known price per kWh.",
+        "Start a charging session.",
+        "Submit 25 kWh as energy consumed.",
+        "Stop the session and inspect the bill."
+      ],
+      "expectedResult": "Total bill equals energy consumed multiplied by price per kWh. For ST002: 25 × ₹16 = ₹400.",
+      "sourceAgent": "Requirement Analysis Agent"
+    }
+  ]
+}

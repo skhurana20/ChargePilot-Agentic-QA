@@ -1,0 +1,91 @@
+{
+  "agent": "ChargePilot Release Decision Agent",
+  "agentType": "Rule-Based Decision Support",
+  "generatedAt": "2026-12-11T18:45:17.947Z",
+  "evidence": {
+    "totalAutomationTests": 33,
+    "passedTests": 33,
+    "failedTests": 0,
+    "automationPassRate": 100,
+    "confirmedDefects": 0,
+    "criticalFindings": 0,
+    "performance": {
+      "status": "COMPLETED",
+      "totalMeasuredRequests": 41,
+      "successfulRequests": 41,
+      "failedRequests": 0,
+      "passRate": 100,
+      "readApiStatistics": {
+        "requests": 21,
+        "successful": 21,
+        "failed": 0,
+        "averageMs": 12.29,
+        "minimumMs": 3.03,
+        "maximumMs": 97.53,
+        "p95Ms": 17.24
+      },
+      "reservationAndSessionStatistics": {
+        "requests": 15,
+        "successful": 15,
+        "failed": 0,
+        "averageMs": 2.25,
+        "minimumMs": 1.6,
+        "maximumMs": 5.38,
+        "p95Ms": 5.38
+      }
+    },
+    "security": {
+      "status": "ISSUES_DETECTED",
+      "overallStatus": "SECURITY_GAPS_IDENTIFIED",
+      "totalChecks": 10,
+      "passed": 7,
+      "failed": 1,
+      "review": 2,
+      "highSeverityFailures": 1,
+      "highSeverityFindings": [
+        {
+          "test": "SEC-008 Authentication and authorization",
+          "severity": "HIGH",
+          "details": "Code review confirms that authentication and authorization middleware are not implemented."
+        }
+      ]
+    }
+  },
+  "releaseGaps": [
+    {
+      "area": "Security Testing - Review Items",
+      "status": "REVIEW_REQUIRED",
+      "requiredAction": "Review public endpoint access, data persistence and other security observations. Record the product decision and risk disposition."
+    },
+    {
+      "area": "LLM / AI Validation",
+      "status": "NOT_ASSESSED",
+      "requiredAction": "Document this limitation and evaluate model-based agents only if an approved model is integrated."
+    },
+    {
+      "area": "Data Persistence",
+      "status": "NOT_ASSESSED",
+      "requiredAction": "Assess persistence, restart recovery and data integrity if these are required product capabilities."
+    }
+  ],
+  "blockingConditions": [
+    "1 high-severity security finding(s) require resolution or formal risk disposition before release."
+  ],
+  "decision": {
+    "recommendation": "NO-GO",
+    "rationale": "Blocking quality or high-severity security conditions were identified. Resolve these findings or complete formal risk disposition and rerun the required assessments before release.",
+    "humanApprovalRequired": true,
+    "finalReleaseApproval": "PENDING_HUMAN_QA_LEAD"
+  },
+  "limitations": [
+    "This is a rule-based recommendation, not an autonomous release approval.",
+    "Performance evidence is based on a small controlled local baseline, not production-scale load testing.",
+    "Security evidence is based on a basic local security baseline, not a full penetration test.",
+    "Authentication and authorization are not implemented in the current application.",
+    "Public station information requires a product-level access policy decision.",
+    "The application uses in-memory data; persistence and recovery testing remain outstanding.",
+    "LLM/AI validation has not been completed because the agents are rule-based.",
+    "A passing automation suite does not guarantee production readiness.",
+    "Business, operational and deployment readiness are outside the current assessment."
+  ]
+}
