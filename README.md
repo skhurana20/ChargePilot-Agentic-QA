@@ -107,13 +107,6 @@ npm run workflow
 
 Do not enable `ENABLE_TEST_UTILS` in a public or production deployment. The reset endpoint is intended only for this local test demonstration.
 
-## Current demonstration boundaries
-
-- Reservations and sessions are stored in memory and are lost when the backend restarts.
-- There is no production authentication or authorization implementation.
-- No real charging equipment, payment provider or production database is connected.
-- The workflow agents use deterministic rules; LLM-based evaluation is not integrated or assessed.
-- The release recommendation is advisory.
 
 ## Project Outcome
 
