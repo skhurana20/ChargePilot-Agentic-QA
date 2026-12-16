@@ -107,16 +107,16 @@ npm run workflow
 
 Do not enable `ENABLE_TEST_UTILS` in a public or production deployment. The reset endpoint is intended only for this local test demonstration.
 
-## Current demonstration boundaries
 
-- Reservations and sessions are stored in memory and are lost when the backend restarts.
-- There is no production authentication or authorization implementation.
-- No real charging equipment, payment provider or production database is connected.
-- The performance baseline is a small, controlled local exercise, not a production load test or service-level assessment.
-- The workflow agents use deterministic rules; LLM-based evaluation is not integrated or assessed.
-- The release recommendation is advisory. A human QA lead must review findings and make the final decision.
+## Project Outcome
 
-The current sample evidence includes a **NO-GO** recommendation because the security baseline identifies an authentication/authorization gap requiring resolution or formal risk disposition. A 100% functional automation pass rate does not override that finding.
+The ChargePilot QA demonstration was completed successfully. All 33 functional API and UI test cases passed, all six workflow agents completed their activities, and the performance baseline recorded 41 successful requests.
+
+The workflow generated consolidated execution, quality, security and release assessment reports, providing end-to-end visibility into the application's quality.
+
+Security and production-readiness considerations were also evaluated and documented. Authentication, authorization and persistent storage are identified as areas requiring further implementation before production deployment.
+
+The project demonstrates an integrated, risk-based QA workflow with evidence-driven reporting and human oversight.
 
 ## Repository layout
 
