@@ -118,6 +118,16 @@ Security and production-readiness considerations were also evaluated and documen
 
 The project demonstrates an integrated, risk-based QA workflow with evidence-driven reporting and human oversight.
 
+## Current Demonstration Boundaries
+
+- Reservations and charging sessions are stored in memory and are lost when the backend restarts.
+- Production authentication and authorization are not implemented.
+- No real charging equipment, payment provider or production database is connected.
+- The performance baseline is a controlled local exercise, not a production load test or service-level assessment.
+- The six workflow agents use deterministic JavaScript rules; LLM-based evaluation is not integrated or assessed.
+- The release recommendation is advisory. A human QA lead must review the findings and make the final release decision.
+
+
 ## Repository layout
 
 ```text
