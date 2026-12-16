@@ -1,7 +1,7 @@
 {
   "agent": "ChargePilot Quality Intelligence Agent",
   "agentType": "Rule-Based Quality Analysis",
-  "generatedAt": "2026-12-11T18:45:17.800Z",
+  "generatedAt": "2026-12-14T08:38:20.108Z",
   "sourceReports": [
     "requirement-analysis-report.json",
     "test-design-report.json",

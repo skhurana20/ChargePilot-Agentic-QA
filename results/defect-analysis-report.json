@@ -1,7 +1,7 @@
 {
   "agent": "ChargePilot Defect Analysis Agent",
   "agentType": "Rule-Based Analysis",
-  "analysedAt": "2026-12-11T18:45:17.637Z",
+  "analysedAt": "2026-12-14T08:38:19.918Z",
   "input": "results/execution-report.json",
   "executionOverview": {
     "totalTests": 33,
